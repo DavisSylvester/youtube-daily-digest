@@ -46,3 +46,6 @@ ui/.angular/
 
 # Bun cache
 .bun/
+
+# Claude Code settings: local to each machine, never committed
+.claude/*settings*.json
