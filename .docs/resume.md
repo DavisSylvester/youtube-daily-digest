@@ -2,6 +2,12 @@
 
 ## Where to pick up
 
+2026-12-26 (CST): mobile toolchain upgrade on `feature/mobile-toolchain-upgrade` (PR to `main`). Next action: tap through
+the app on the phone (`cd mobile && flutter run -d RZCY32CGY0E --dart-define-from-file=env/firebase.json`), then merge.
+Rebuild the release AAB with the new toolchain before any Play upload. Changed: `mobile/android/{settings.gradle.kts,
+gradle.properties,gradle/wrapper/gradle-wrapper.properties,app/build.gradle.kts}`, `mobile/pubspec.{yaml,lock}`, 9 files
+under `mobile/lib` (Riverpod 3 renames).
+
 2026-12-25 (CST, close): everything is merged to `main` (PR #36 = version 1.0.2 (3) + screenshots). Cloud is green.
 Next action: when Play shows 1.0.1 (2) approved (Davaco account, Chrome `u/3`), the owner uploads
 `mobile/build/app/outputs/bundle/release/app-release.aab` (1.0.2 (3); rebuild with

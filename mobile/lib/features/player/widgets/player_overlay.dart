@@ -320,7 +320,7 @@ class PlayerScreen extends ConsumerWidget {
               key: const ValueKey('player-feedback'),
               // Shows the verdict already given (from the video list), so the state stays visible.
               verdict: ref.watch(videosProvider.select((v) {
-                for (final video in v.valueOrNull?.videos ?? const <Video>[]) {
+                for (final video in v.value?.videos ?? const <Video>[]) {
                   if (video.videoId == item.videoId) return video.verdict;
                 }
                 return null;
@@ -330,7 +330,7 @@ class PlayerScreen extends ConsumerWidget {
               noMatchLabel: "Doesn't match",
               showText: true,
               onPressed: (dir) {
-                final current = ref.read(videosProvider).valueOrNull?.videos.where((v) => v.videoId == item.videoId).firstOrNull;
+                final current = ref.read(videosProvider).value?.videos.where((v) => v.videoId == item.videoId).firstOrNull;
                 if (current?.verdict == dir) {
                   clearFeedback(context, ref, item);
                 } else {

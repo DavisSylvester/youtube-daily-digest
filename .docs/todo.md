@@ -1,5 +1,13 @@
 ## Open
 
+## Mobile toolchain upgrade (2026-12-26)
+
+- [X] AGP 9.5.3 / Kotlin 2.5.0 / Gradle 9.9.4 / compileSdk+targetSdk 37, built-in Kotlin — debug APK builds with no warnings; aapt badging shows compileSdk 37, targetSdk 37, minSdk 36
+- [X] All pub packages at latest (Riverpod 3, go_router 18) — `flutter analyze` clean, `flutter test` 54 pass; installed on the USB phone, launched, no crash in logcat
+- [ ] Tap through the main screens on the phone with the upgraded build — not yet seen on screen
+- [ ] Optional: upgrade the Flutter SDK (3.47.2) — machine-wide, owner's call
+- [ ] Rebuild the release AAB with the new toolchain before the next Play upload
+
 ## Go-live and Android e2e (2026-12-25)
 
 - [X] PR #34 merged with admin 2026-12-25 (b639476)

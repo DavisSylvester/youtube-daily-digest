@@ -23,8 +23,8 @@ class _FilterSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final filter = ref.watch(videoFilterProvider);
     final notifier = ref.read(videoFilterProvider.notifier);
-    final topics = ref.watch(topicsProvider).valueOrNull ?? const [];
-    final categories = ref.watch(categoriesProvider).valueOrNull ?? const <String>[];
+    final topics = ref.watch(topicsProvider).value ?? const [];
+    final categories = ref.watch(categoriesProvider).value ?? const <String>[];
 
     Widget section(String title, Widget child) => Padding(
           padding: const EdgeInsets.only(bottom: 12),
