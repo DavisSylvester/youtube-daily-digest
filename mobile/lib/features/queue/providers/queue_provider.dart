@@ -12,17 +12,17 @@ class QueueNotifier extends AsyncNotifier<List<QueueItem>> {
   }
 
   bool contains(String videoId) =>
-      state.valueOrNull?.any((q) => q.videoId == videoId) ?? false;
+      state.value?.any((q) => q.videoId == videoId) ?? false;
 
   Future<void> add(String videoId) async {
     final item = await ref.read(apiServiceProvider).addToQueue(videoId);
-    final current = state.valueOrNull ?? const [];
+    final current = state.value ?? const [];
     if (current.any((q) => q.videoId == item.videoId)) return;
     state = AsyncData([...current, item]);
   }
 
   Future<void> remove(String videoId) async {
-    final before = state.valueOrNull ?? const [];
+    final before = state.value ?? const [];
     state = AsyncData(before.where((q) => q.videoId != videoId).toList());
     try {
       await ref.read(apiServiceProvider).removeFromQueue(videoId);
@@ -33,7 +33,7 @@ class QueueNotifier extends AsyncNotifier<List<QueueItem>> {
   }
 
   Future<void> clear() async {
-    final before = state.valueOrNull ?? const [];
+    final before = state.value ?? const [];
     state = const AsyncData([]);
     try {
       await ref.read(apiServiceProvider).clearQueue();
@@ -46,7 +46,7 @@ class QueueNotifier extends AsyncNotifier<List<QueueItem>> {
   /// Optimistically reorders (ReorderableListView indices) then persists with
   /// `PUT /v1/queue/order`; rolls back when the call fails.
   Future<void> reorder(int oldIndex, int newIndex) async {
-    final before = state.valueOrNull ?? const [];
+    final before = state.value ?? const [];
     final moved = reorderList(before, oldIndex, newIndex);
     state = AsyncData(moved);
     try {
@@ -66,6 +66,6 @@ final queueProvider =
 
 /// Video ids currently queued, for "In queue" badges.
 final queuedIdsProvider = Provider<Set<String>>((ref) {
-  final q = ref.watch(queueProvider).valueOrNull ?? const [];
+  final q = ref.watch(queueProvider).value ?? const [];
   return q.map((e) => e.videoId).toSet();
 });

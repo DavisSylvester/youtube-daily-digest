@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:kavix_learning/core/api/api_service.dart';
 import 'package:kavix_learning/features/videos/models/video.dart';
 import 'package:kavix_learning/features/videos/models/video_filter.dart';
@@ -62,7 +63,7 @@ class VideosNotifier extends AsyncNotifier<VideoListState> {
   }
 
   Future<void> loadMore() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null || !current.hasMore || current.loadingMore) return;
     state = AsyncData(current.copyWith(loadingMore: true, clearError: true));
     try {
@@ -90,7 +91,7 @@ class VideosNotifier extends AsyncNotifier<VideoListState> {
   }
 
   void _mutate(List<Video> Function(List<Video>) fn) {
-    final c = state.valueOrNull;
+    final c = state.value;
     if (c == null) return;
     state = AsyncData(c.copyWith(videos: fn(c.videos)));
   }

@@ -2,7 +2,6 @@ import java.util.Properties
 
 plugins {
     id("com.android.application")
-    id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
@@ -19,7 +18,7 @@ if (keystorePropertiesFile.exists()) {
 android {
     // Kotlin source package only; the installed app id is applicationId below.
     namespace = "ai.dsylvester.kavixlearning"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -27,16 +26,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
-
     defaultConfig {
         // Google Play package name: permanent once uploaded (ai.dsylvester.digest until the 2026-12-22 rename).
         applicationId = "ai.dsylvester.kavixlearning"
         // Owner's choice 2026-12-25: Android 16 (API 36) and newer only.
         minSdk = 36
-        targetSdk = flutter.targetSdkVersion
+        targetSdk = 37
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         // Auth0 web auth: custom-scheme callback
@@ -66,6 +61,12 @@ android {
                 signingConfigs.getByName("debug")
             }
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }
 

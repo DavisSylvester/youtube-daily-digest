@@ -1,6 +1,7 @@
 ﻿import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:kavix_learning/features/feedback/logic/early_exit.dart';
 import 'package:kavix_learning/features/feedback/models/early_exit.dart';
 import 'package:kavix_learning/features/player/models/play_item.dart';
@@ -76,7 +77,7 @@ class PlayerNotifier extends Notifier<PlayerUiState> {
     });
     // Keep the playback order in step with the server queue (reorder/remove).
     ref.listen(queueProvider, (prev, next) {
-      final queue = next.valueOrNull;
+      final queue = next.value;
       if (queue == null || !state.active) return;
       final items = queue.map(PlayItem.fromQueue).toList();
       state = state.copyWith(list: state.list.syncWithQueue(items));
@@ -85,7 +86,7 @@ class PlayerNotifier extends Notifier<PlayerUiState> {
   }
 
   List<PlayItem> get _queueItems =>
-      (ref.read(queueProvider).valueOrNull ?? const <QueueItem>[])
+      (ref.read(queueProvider).value ?? const <QueueItem>[])
           .map(PlayItem.fromQueue)
           .toList();
 

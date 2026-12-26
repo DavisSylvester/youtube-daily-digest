@@ -90,7 +90,7 @@ class ServerStatusChip extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final status = ref.watch(serverStatusProvider).valueOrNull ?? ServerStatus.checking;
+    final status = ref.watch(serverStatusProvider).value ?? ServerStatus.checking;
     final (Color color, String label) = switch (status) {
       ServerStatus.ready => (kSuccessGreen, 'Online'),
       ServerStatus.down => (kDangerRed, 'Offline'),

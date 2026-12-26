@@ -36,7 +36,7 @@ class QueueScreen extends ConsumerWidget {
     final queue = ref.watch(queueProvider);
     final playingId = ref.watch(playerProvider.select((s) => s.current?.videoId));
     final notifier = ref.read(queueProvider.notifier);
-    final items = queue.valueOrNull ?? const [];
+    final items = queue.value ?? const [];
 
     return Scaffold(
       appBar: AppBar(
