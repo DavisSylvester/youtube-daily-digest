@@ -144,7 +144,12 @@ export async function signIn(device: AndroidDevice, stage: Stage, creds: MobileC
     // Push is on: Android asks once for notification permission after sign-in. Allow it (test device).
     const allow: UiNode | undefined = nodes.find((n) => n.resourceId.endsWith('permission_allow_button'));
     if (allow) await stage.tap(allow, 'Allow notifications (new-suggestion pushes)');
-    if (nodes.some(isVideosTab)) return;
+    if (nodes.some(isVideosTab)) {
+      // The prompt can open just after the list shows; give it a few seconds so it can't cover
+      // the next step.
+      if (!allow) await allowLateNotificationPrompt(device, stage);
+      return;
+    }
     const accept: UiNode | undefined = nodes.find((n) => byLabel(/^accept$/i)(n) && n.className === 'android.widget.Button');
     if (accept) await stage.tap(accept, 'Accept the consent screen');
     const err: UiNode | undefined = nodes.find((n) => n.packageName === APP_PACKAGE && /denied|error|invite-only/i.test(n.desc + n.text) && !/Kavix Learning is invite-only/.test(n.desc));
@@ -152,6 +157,19 @@ export async function signIn(device: AndroidDevice, stage: Stage, creds: MobileC
     await sleep(800);
   }
   throw new Error('Timed out waiting for the video list after sign-in');
+}
+
+/** Accepts Android's notification-permission prompt if it opens within a few seconds. */
+async function allowLateNotificationPrompt(device: AndroidDevice, stage: Stage): Promise<void> {
+  const deadline: number = Date.now() + 6000;
+  while (Date.now() < deadline) {
+    const allow: UiNode | undefined = device.dump().find((n) => n.resourceId.endsWith('permission_allow_button'));
+    if (allow) {
+      await stage.tap(allow, 'Allow notifications (new-suggestion pushes)');
+      return;
+    }
+    await sleep(700);
+  }
 }
 
 /** The card's own feedback buttons are on screen (bounds are clipped to the screen, so a card cut off at the bottom has none). */
@@ -298,7 +316,9 @@ export async function verifyRatingPersisted(device: AndroidDevice, title: string
   for (let page = 0; page < 12; page++) {
     const nodes: UiNode[] = device.dump();
     const tile: UiNode | undefined = nodes.find((n) => isAnyVideoCard(n) && n.desc.split('\n')[0] === title);
-    if (tile) {
+    // A tile at the bottom edge can have its feedback capsule hidden under the tab bar; scroll on
+    // until the capsule is on screen before judging the rating.
+    if (tile && hasVisibleCapsule(nodes, tile)) {
       if (isRatedIn(nodes, tile)) return;
       throw new Error(`"${title}" is listed after restart but its thumbs-up is not set`);
     }

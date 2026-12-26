@@ -2,6 +2,8 @@
 
 ## Mobile toolchain upgrade (2026-12-26)
 
+- [X] PR #37 merged with admin 2026-12-26 (aaf9e84), branch deleted
+- [X] Android e2e on merged main — passed on emulator-5570 (1.9 min) after two test-script fixes (PR `fix/android-e2e-scroll-and-permission`)
 - [X] AGP 9.5.3 / Kotlin 2.5.0 / Gradle 9.9.4 / compileSdk+targetSdk 37, built-in Kotlin — debug APK builds with no warnings; aapt badging shows compileSdk 37, targetSdk 37, minSdk 36
 - [X] All pub packages at latest (Riverpod 3, go_router 18) — `flutter analyze` clean, `flutter test` 54 pass; installed on the USB phone, launched, no crash in logcat
 - [ ] Tap through the main screens on the phone with the upgraded build — not yet seen on screen

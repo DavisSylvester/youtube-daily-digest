@@ -36,6 +36,7 @@ Durable facts and decisions. Dates are absolute; times are US Central.
 
 ## Constraints and traps
 
+- **Android e2e traps (2026-12-26):** after a restart the rated card can sit at the bottom with its feedback capsule under the tab bar, so judge the rating only once the capsule is on screen; the notification-permission prompt can open *after* the video list appears, so sign-in waits ~6 s for it. Both handled in `e2e/android/flows.mts`.
 - **AWS cannot reach the local AI server.** In the cloud every run falls back to Claude after a 3 s availability check,
   so `ANTHROPIC_API_KEY` must be set in the secret or ranking fails.
 - **The cloud secret `youtube-digest-app-prod` holds a generated `RATING_LINK_SECRET`.** Read the secret and merge before
